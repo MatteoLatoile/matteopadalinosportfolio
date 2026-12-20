@@ -1,0 +1,80 @@
+@font-face{font-family:"Studio Antonio";src:url("/fonts/analog/antonio-latin-700-normal.woff2") format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Studio Plex";src:url("/fonts/analog/ibm-plex-mono-latin-400-normal.woff2") format("woff2");font-weight:400;font-display:swap}
+.playground,.process,.lab,.invitation{--gutter:clamp(23px,5vw,96px);position:relative;isolation:isolate;overflow:clip}
+.playground,.lab{padding:clamp(95px,13vh,160px) var(--gutter) clamp(80px,12vh,140px)}
+.playground{background:#efeee8;color:#102018}
+.playground::before,.invitation::before{content:"";position:absolute;inset:0;z-index:-1;background:url("/textures/analog-emulsion-v5.png") repeat;opacity:.13;mask-image:url("/textures/analog-density-waves.png");mask-size:100% 100%;mask-mode:alpha;pointer-events:none}
+.sectionIntro{display:flex;justify-content:space-between;gap:32px;align-items:flex-end;margin-bottom:clamp(44px,7vh,80px)}
+.display,.finalTitle{font-family:"Studio Antonio",var(--font-display);font-weight:700;line-height:1.05;letter-spacing:-.055em;text-transform:uppercase;margin:0;text-wrap:balance}
+.display{font-size:clamp(55px,8.7vw,150px)}
+.display span,.finalTitle span{color:#2c7256}
+.sectionIntro p{max-width:27ch;font-size:clamp(15px,1.35vw,20px);line-height:1.45;margin:0 0 8px;color:#3e5046}
+.playGrid{display:grid;grid-template-columns:minmax(250px,.8fr) minmax(0,1.3fr);gap:clamp(28px,5vw,96px);align-items:start}
+.domainList{border-top:1px solid #8e9c9268}
+.domain{display:flex;justify-content:space-between;align-items:center;gap:14px;width:100%;text-align:start;min-height:clamp(57px,7.2vh,84px);border-bottom:1px solid #8e9c9268;padding:14px 0;color:#59665d;transition:padding .3s,color .2s,background .3s;font-size:clamp(17px,2vw,33px);letter-spacing:-.045em;font-weight:650;cursor:pointer}
+.domain[aria-pressed="true"]{color:#0e2116;padding-inline:12px;background:#d5e6d9}
+.domainArrow{font:400 clamp(16px,2vw,27px)/1 "Studio Plex","IBM Plex Sans Arabic",monospace;color:#528466;transition:transform .3s;flex-shrink:0}
+.domain[aria-pressed="true"] .domainArrow{transform:rotate(45deg)}
+.artwork{margin:0;min-width:0}
+.artScreen{position:relative;aspect-ratio:1.42;background:#101a17;overflow:hidden}
+.canvas,.shader{width:100%;height:100%;display:block;position:absolute;inset:0}
+.artLabel{position:absolute;inset-inline-start:30px;bottom:27px;font:400 11px/1.2 "Studio Plex","IBM Plex Sans Arabic",monospace;text-transform:uppercase;letter-spacing:.08em;color:#ecf5ec;pointer-events:none}
+.artCaption{border-bottom:1px solid #8e9c9268;padding:16px 0;color:#3e5046;font-size:clamp(14px,1.1vw,17px);line-height:1.5}
+.process{background:#d7e8dc;color:#13291e;overflow:visible}
+.processStage{min-height:100svh;padding:clamp(80px,11vh,125px) var(--gutter) clamp(50px,8vh,90px);background:radial-gradient(ellipse at 10% 92%,#9ebea9,transparent 62%),#d7e8dc}
+.processHeader{margin-bottom:clamp(30px,4vh,65px)}
+.processHeader .display{font-size:clamp(53px,min(8vw,11vh),140px)}
+.processGrid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(30px,6vw,108px);align-items:center}
+.processArt{position:relative;aspect-ratio:1.45;max-height:55vh;min-height:250px;background:#bad1bf}
+.steps{margin:0;padding:0;list-style:none;border-top:1px solid #476b5355}
+.step{margin:0;padding:clamp(13px,2vh,24px) 0;border-bottom:1px solid #476b5355;transition:padding .35s,opacity .3s}
+.step h3{margin:0 0 5px;font-weight:680;font-size:clamp(20px,2.2vw,35px);letter-spacing:-.045em;line-height:1.08}
+.step p{margin:0;max-width:42ch;font-size:clamp(13px,1vw,16px);line-height:1.4;color:#3b5846}
+.process[data-process-motion="on"]{height:205svh}
+.process[data-process-motion="on"] .processStage{position:sticky;top:0;height:100svh;min-height:0;display:flex;flex-direction:column;justify-content:center;padding-block:clamp(76px,10vh,100px) 36px}
+.process[data-process-motion="on"] .step{opacity:.42}
+.process[data-process-motion="on"] .step[data-active="true"]{opacity:1;padding-inline-start:16px;border-inline-start:3px solid #28734e}
+.lab{background:#101513;color:#f0f1e8}
+.lab .display span{color:#acd2b4}
+.lab .sectionIntro p{color:#b6c4ba}
+.labFrame{position:relative}
+.labScreen{aspect-ratio:2.05;min-height:280px;position:relative;overflow:hidden;border:1px solid #52715c80;background:radial-gradient(ellipse at 42% 35%,#8ab29a,#1b3929 35%,#0b1510 68%)}
+.labScreen[data-experiment="1"]{background:radial-gradient(ellipse at 62% 40%,#a9d4a3,#284a30 42%,#101713)}
+.labScreen[data-experiment="2"]{background:radial-gradient(ellipse at 38% 62%,#e6a775,#703b38 42%,#19151f)}
+.shader{opacity:0;transition:opacity .6s}
+.shader[data-rendered="true"]{opacity:1}
+.labControls{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:19px 0;border-bottom:1px solid #62766866}
+.labControls p{color:#bac9bc;font-size:clamp(12px,1vw,16px);margin:0;text-align:end;line-height:1.4}
+.experiments{display:flex;gap:8px;flex-wrap:wrap}
+.experiments button{border:1px solid #56735e;padding:11px 18px;border-radius:100px;color:#b3c6b6;font:400 13px/1 "Studio Plex","IBM Plex Sans Arabic",monospace;cursor:pointer;transition:background .25s,color .25s}
+.experiments button[aria-pressed="true"]{background:#c7e6cb;color:#102116;border-color:#c7e6cb}
+.lab button:focus-visible{outline-color:#c7e6cb}
+.invitation{background:#efeee8;color:#111813;display:flex;align-items:flex-end;justify-content:space-between;gap:40px;min-height:78svh;padding:clamp(90px,14vh,180px) var(--gutter)}
+.finalGlow{position:absolute;inset:0;z-index:-2;background:radial-gradient(ellipse at 81% 96%,#b6d4c0,transparent 62%)}
+.finalTitle{font-size:clamp(57px,10.5vw,180px)}
+.finalLink{display:inline-flex;align-items:center;gap:16px;white-space:nowrap;background:#102018;color:#f1f5ee;padding-block:10px;padding-inline:20px 10px;border-radius:100px;font-size:14px;font-weight:650;transition:background .2s;align-self:flex-end}
+.finalLink:hover{background:#2c7256}
+.finalLink span:last-child{display:grid;place-items:center;width:42px;height:42px;background:#e1eddf;border-radius:50%;color:#11241a;font-size:24px}
+@media(max-width:900px){.processGrid{gap:26px}.processHeader .display{font-size:clamp(50px,8.5vw,82px)}.processArt{max-height:48vh}.step{padding:12px 0}}
+@media(max-width:740px){
+ .sectionIntro{display:block;margin-bottom:34px}.sectionIntro p{margin:18px 0 0}
+ .playGrid,.processGrid{grid-template-columns:1fr;gap:25px}
+ .domain{min-height:53px}
+ .artScreen{aspect-ratio:1.2}
+ .processStage{min-height:auto}
+ .processArt{max-height:none;min-height:260px}
+ .labControls{align-items:flex-start;flex-direction:column}.labControls p{text-align:start}
+ .labScreen{aspect-ratio:1.2}
+ .invitation{align-items:flex-start;flex-direction:column;min-height:0;gap:48px}
+ .finalLink{align-self:flex-start}
+}
+@media(prefers-reduced-motion:reduce){.domain,.domainArrow,.experiments button,.shader,.step{transition:none}}
+
+/* Arabe : titres monumentaux desserrés, flèche pivotée dans l'autre sens. */
+html[lang="ar"] .display,html[lang="ar"] .finalTitle{line-height:1.32}
+html[lang="ar"] .domain[aria-pressed="true"] .domainArrow{transform:rotate(-45deg)}
+html[lang="ar"] .step h3{line-height:1.3}
+
+/* Halos miroir en lecture RTL. */
+html[dir="rtl"] .processStage{background:radial-gradient(ellipse at 90% 92%,#9ebea9,transparent 62%),#d7e8dc}
+html[dir="rtl"] .finalGlow{background:radial-gradient(ellipse at 19% 96%,#b6d4c0,transparent 62%)}

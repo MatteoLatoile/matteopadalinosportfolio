@@ -1,0 +1,273 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------------------
+   Polices arabes — sous-ensembles Arabic uniquement, auto-hébergées.
+
+   - Noto Kufi Arabic (variable, wght 100-900) pour les titres : géométrique,
+     contemporaine et capable de l'impact monumental des compositions Antonio /
+     Archivo existantes.
+   - IBM Plex Sans Arabic pour les textes courants et les repères techniques,
+     en écho direct à IBM Plex Mono déjà utilisé dans l'interface.
+
+   Les deux sont placées *après* les polices latines dans chaque pile : la
+   sélection se fait caractère par caractère, donc le français et l'anglais
+   gardent exactement leurs polices d'origine et ne téléchargent jamais ces
+   fichiers. Licences SIL OFL 1.1 — voir /fonts/arabic/LICENSES.txt.
+--------------------------------------------------------------------------- */
+
+@font-face {
+  font-family: "Noto Kufi Arabic";
+  src: url("/fonts/arabic/noto-kufi-arabic-wght.woff2") format("woff2-variations");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC;
+}
+
+@font-face {
+  font-family: "IBM Plex Sans Arabic";
+  src: url("/fonts/arabic/ibm-plex-sans-arabic-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC;
+}
+
+@font-face {
+  font-family: "IBM Plex Sans Arabic";
+  src: url("/fonts/arabic/ibm-plex-sans-arabic-600.woff2") format("woff2");
+  font-weight: 500 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC;
+}
+
+/* ---------------------------------------------------------------------------
+   Design tokens — papier clair, noir pur, menthe.
+   Tailwind 4 : la configuration vit dans le CSS.
+--------------------------------------------------------------------------- */
+
+@theme {
+  /* Palette */
+  --color-paper: #fafbfb;
+  --color-paper-dim: #f1f3f2;
+  --color-mist: #e2e4e5;
+  --color-line: #dcdedd;
+  --color-ink: #000000;
+  --color-graphite: #444650;
+  --color-ash: #74787d;
+  --color-mint: #7ff0ca;
+  --color-mint-deep: #11b183;
+
+  /* Typographie */
+  --font-display: var(--font-archivo), "Noto Kufi Arabic", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", "Cascadia Mono", Menlo, "IBM Plex Sans Arabic", monospace;
+
+  /* Échelle fluide — composition éditoriale */
+  --text-giant: clamp(2.9rem, 13.1vw, 14rem);
+  --text-giant--line-height: 0.82;
+  --text-mega: clamp(2.25rem, 7.4vw, 6.5rem);
+  --text-mega--line-height: 0.86;
+  --text-section: clamp(2rem, 5.5vw, 4.5rem);
+  --text-section--line-height: 0.9;
+  --text-lede: clamp(1.0625rem, 1.9vw, 1.5rem);
+  --text-lede--line-height: 1.45;
+  --text-meta: 0.6875rem;
+  --text-meta--line-height: 1.2;
+
+  /* Rythme */
+  --spacing-gutter: clamp(1.25rem, 5vw, 5.5rem);
+  --spacing-band: clamp(5rem, 14vh, 11rem);
+
+  --ease-seam: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---------------------------------------------------------------------------
+   Base
+--------------------------------------------------------------------------- */
+
+@layer base {
+  html {
+    background-color: var(--color-paper);
+    overflow-x: clip;
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    color-scheme: light;
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-display);
+    font-synthesis-weight: none;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: var(--color-mint);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 3px;
+    border-radius: 1px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Primitives typographiques
+--------------------------------------------------------------------------- */
+
+@utility type-display {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-stretch: 125%;
+  letter-spacing: -0.045em;
+  text-transform: uppercase;
+}
+
+@utility type-section {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-stretch: 118%;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+}
+
+@utility type-meta {
+  font-family: var(--font-mono);
+  font-size: var(--text-meta);
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-ink);
+}
+
+@utility rule-line {
+  border-top: 1px solid var(--color-line);
+}
+
+@utility shell {
+  width: 100%;
+  margin-inline: auto;
+  max-width: 100rem;
+  padding-inline: var(--spacing-gutter);
+}
+
+/* ---------------------------------------------------------------------------
+   Fonds techniques — grille millimétrée, grain, lignes topographiques.
+   Tous en overlay non bloquant.
+--------------------------------------------------------------------------- */
+
+/* Papier millimétré : deux trames superposées, très claires. */
+@utility paper-grid {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, var(--color-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--color-line) 1px, transparent 1px),
+    linear-gradient(to right, var(--color-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--color-line) 1px, transparent 1px);
+  background-size:
+    120px 120px,
+    120px 120px,
+    24px 24px,
+    24px 24px;
+  opacity: 0.55;
+  mask-image: radial-gradient(150% 120% at 50% 0%, #000 50%, transparent 100%);
+}
+
+@utility grain-field {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.4;
+  mix-blend-mode: multiply;
+  background-image: var(--grain-source);
+  background-size: 200px 200px;
+}
+
+/* ---------------------------------------------------------------------------
+   Révélations au scroll — un seul primitif, piloté par GSAP.
+--------------------------------------------------------------------------- */
+
+@layer components {
+  :root {
+    --grain-source: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='linear' slope='0.5'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23g)'/%3E%3C/svg%3E");
+  }
+
+  html.js-motion [data-reveal] {
+    opacity: 0;
+    transform: translate3d(0, 1.75rem, 0);
+    will-change: opacity, transform;
+  }
+
+  html.js-motion [data-reveal-stagger] > * {
+    opacity: 0;
+    transform: translate3d(0, 1.25rem, 0);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Mouvement réduit
+--------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  html.js-motion [data-reveal],
+  html.js-motion [data-reveal-stagger] > * {
+    opacity: 1;
+    transform: none;
+    will-change: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Adaptation de l'écriture arabe
+
+   L'arabe est cursif : tout interlettrage — a fortiori négatif comme dans les
+   compositions latines — désolidarise les ligatures et rend le texte illisible.
+   On le neutralise donc sur toute la version arabe. `!important` est assumé :
+   la règle doit primer sur les modules CSS, quelle que soit leur spécificité.
+
+   Les suites purement latines (noms de technologies, titres comme GEO CINEMA)
+   sont marquées `data-latin` et conservent une chasse propre.
+--------------------------------------------------------------------------- */
+
+html[lang="ar"] * {
+  letter-spacing: normal !important;
+}
+
+/* Les suites purement latines gardent leur chasse et leur sens de lecture :
+   isolées, elles ne réorganisent pas la ligne arabe qui les entoure. */
+html[lang="ar"] [data-latin] {
+  letter-spacing: 0.04em !important;
+  direction: ltr;
+  unicode-bidi: isolate;
+}

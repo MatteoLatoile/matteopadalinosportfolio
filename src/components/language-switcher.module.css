@@ -1,0 +1,54 @@
+/* Sélecteur de langue — même micro-typographie que le reste de la navigation.
+   Au-delà de 640 px les trois langues tiennent en ligne ; en dessous, la barre
+   est déjà dense, le sélecteur se replie donc sur la langue active. */
+
+.switcher{position:relative;display:flex;align-items:center}
+
+/* La barre mobile est déjà dense : le déclencheur se réduit au code de la
+   langue active, souligné en menthe comme l'état actif du sélecteur en ligne. */
+.trigger{
+  display:inline-flex;align-items:center;
+  cursor:pointer;color:var(--color-ink);
+  border-bottom:1px solid var(--color-mint-deep);padding-bottom:2px;
+  transition:color .2s;
+}
+.trigger:hover,.trigger[aria-expanded="true"]{color:var(--color-mint-deep)}
+
+.panel{
+  position:absolute;top:calc(100% + 11px);inset-inline-end:0;z-index:10;
+  display:none;flex-direction:column;min-width:104px;
+  border:1px solid var(--color-line);
+  background:color-mix(in srgb,var(--color-paper) 94%,transparent);
+  backdrop-filter:blur(6px);
+}
+.switcher[data-open="true"] .panel{display:flex}
+
+.option{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:10px 12px;color:var(--color-graphite);
+  transition:background .2s,color .2s;
+}
+.option+.option{border-top:1px solid var(--color-line)}
+.option:hover{background:var(--color-paper-dim);color:var(--color-ink)}
+.option[aria-current="true"]{color:var(--color-ink)}
+.option[aria-current="true"] .code::after{
+  content:"";display:block;height:1px;margin-top:3px;background:var(--color-mint-deep);
+}
+.name{font-size:.95em}
+
+/* Ligne complète dès que la place le permet. */
+.inline{display:none;align-items:center;gap:10px}
+.inline a,.inline span{color:var(--color-ash);transition:color .2s}
+.inline a:hover{color:var(--color-mint-deep)}
+.inline [aria-current="true"]{color:var(--color-ink);border-bottom:1px solid var(--color-mint-deep);padding-bottom:2px}
+.separator{color:var(--color-mist);user-select:none}
+
+@media(min-width:640px){
+  .inline{display:flex}
+  .trigger,.panel{display:none}
+  .switcher[data-open="true"] .panel{display:none}
+}
+
+@media(prefers-reduced-motion:reduce){
+  .trigger,.option,.inline a,.inline span{transition:none}
+}

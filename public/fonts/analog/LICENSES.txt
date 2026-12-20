@@ -1,0 +1,10 @@
+ANALOG CINEMA — polices embarquées
+Toutes les polices ci-dessous sont distribuées sous SIL Open Font License 1.1 (usage commercial, embarquement et
+redistribution autorisés ; vente de la police seule interdite). Sources : projets Google Fonts via Fontsource.
+
+Antonio (The Antonio Project Authors) · Barlow Condensed (Jeremy Tribby) · Archivo (Omnibus-Type) ·
+Fraunces (The Fraunces Project Authors) · Young Serif (Bastien Sozeau) · Alfa Slab One (JM Solé) ·
+Courier Prime (Quote-Unquote Apps) · IBM Plex Mono (IBM Corp.) · Tenor Sans (Vernon Adams) ·
+Michroma (Vernon Adams) · Cormorant Garamond (Christian Thalmann) · Unbounded (NaN)
+
+Texte complet de la licence : https://openfontlicense.org
