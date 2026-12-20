@@ -41,7 +41,7 @@ export function SiteNav({ hideOnHero = true }: { hideOnHero?: boolean }) {
           href={href("home")}
           className="type-meta hidden shrink-0 transition-colors hover:!text-mint-deep sm:block"
         >
-          {shell.siteName}
+          <img src="/branding/logo.webp" alt="Mattéo Padalino" width={600} height={123} className="h-auto w-[165px] object-contain" />
         </Link>
 
         <ul className="flex w-full items-center justify-between gap-1 sm:w-auto sm:justify-end sm:gap-8">
