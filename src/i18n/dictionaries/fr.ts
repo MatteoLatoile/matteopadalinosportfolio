@@ -16,12 +16,12 @@ const fr = {
       projects: {
         title: "Projets",
         description:
-          "Études de cas de produits SaaS, de plateformes et d’expérimentations visuelles : Nashra, Siraj Orient, Ukhtakaful, Mathwa et GEO CINEMA.",
+          "Études de cas de produits SaaS, de plateformes et d’expérimentations visuelles : Nashra, Siraj Orient, Ukhtakaful, Mathwa, GEO CINEMA et NEXUS.",
       },
       expertise: {
         title: "Expertise",
         description:
-          "Conception de produits digitaux, développement full-stack, SaaS, automatisation et direction créative. Découvrez la méthode et les compétences de Mattéo Padalino.",
+          "Conception de produits digitaux, développement full-stack, SaaS, automatisation, IA appliquée et direction créative. Découvrez la méthode et les compétences de Mattéo Padalino.",
       },
       about: {
         title: "À propos",
@@ -49,6 +49,7 @@ const fr = {
     expertise: "Expertise",
     about: "À propos",
     contact: "Contact",
+    partners: "Partenaires",
   },
 
   loader: {
@@ -59,6 +60,7 @@ const fr = {
     expertise: "Expertise",
     about: "À propos",
     contact: "Contact",
+    partners: "Partenaires",
   },
 
   hero: {
@@ -195,6 +197,19 @@ const fr = {
         evidence: "Dissocier une annonce, ses groupes destinataires et son calendrier de diffusion.",
       },
       {
+        "label": "IA appliquée & MCP",
+        "title": "Des agents au service du métier.",
+        "lead": "Relier les modèles d’IA aux données et aux outils d’une entreprise, tout en conservant la maîtrise des actions.",
+        "detail": "Je conçois des agents capables de découvrir des outils MCP, de lire des données structurées et de rendre leurs appels observables. Les permissions et la validation humaine encadrent les actions proposées.",
+        "skills": [
+          "Python · FastAPI",
+          "Model Context Protocol",
+          "Ollama · Tool calling",
+          "RBAC · Audit · SSE"
+        ],
+        "evidence": "NEXUS — un agent local connecté à PostgreSQL via MCP, avec journal d’audit et validation humaine."
+      },
+      {
         label: "Direction créative & motion",
         title: "Une expérience qui a sa propre identité.",
         lead: "J’utilise le mouvement, la typographie et la 3D pour donner une présence particulière à une idée.",
@@ -286,6 +301,7 @@ const fr = {
         { term: "Données & services", value: "Supabase · PostgreSQL · API REST · Webhooks" },
         { term: "Produits & paiement", value: "Stripe · Authentification · Distribution desktop" },
         { term: "Automatisation", value: "n8n · Planification · Intégrations de services" },
+        { term: "IA appliquée", value: "Python · MCP · FastAPI · Ollama · SSE" },
         { term: "Motion & 3D", value: "GSAP · Three.js · Remotion · Blender" },
       ],
     },
@@ -447,6 +463,89 @@ const fr = {
   },
 
   cases: {
+    nexus: {
+      "title": "NEXUS",
+      "kind": "IA appliquée · Business Intelligence",
+      "headline": "Des agents connectés aux données. Des décisions sous contrôle.",
+      "summary": "Une plateforme d’intelligence décisionnelle qui relie un modèle IA local aux données financières via le Model Context Protocol (MCP).",
+      "imageAlt": "NEXUS — tableau de bord financier alimenté par PostgreSQL et MCP",
+      "videoTitle": "",
+      "secondaryAlt": "",
+      "challenge": "Une IA conversationnelle seule ne connaît ni les factures, ni les dépenses, ni les encaissements d’une entreprise. L’enjeu est de lui donner un accès structuré aux données, sans lui confier des actions irréversibles ni considérer ses conclusions comme des faits vérifiés.",
+      "intention": "J’ai construit un prototype fonctionnel de bout en bout : un serveur MCP Python, un service d’orchestration FastAPI et une interface de pilotage Next.js. Les données financières sont synthétiques et les actions commerciales sont simulées ; l’inférence locale et les appels MCP sont réellement exécutés.",
+      "stack": [
+        "Python",
+        "MCP",
+        "FastAPI",
+        "PostgreSQL",
+        "SQLAlchemy",
+        "Docker",
+        "Ollama",
+        "Qwen3 8B",
+        "Next.js",
+        "TypeScript",
+        "SSE",
+        "JWT / RBAC"
+      ],
+      "decisions": [
+        {
+          "question": "Comment connecter un modèle aux données métier ?",
+          "response": "Exposer des capacités MCP explicites.",
+          "detail": "Le serveur Python expose 10 outils en lecture seule, 4 ressources et 4 prompts. Les schémas définissent les paramètres attendus ; les requêtes financières passent par SQLAlchemy et PostgreSQL plutôt que par du SQL libre généré par le modèle.",
+          "nodes": [
+            "Agent FastAPI",
+            "Serveur MCP · Python",
+            "PostgreSQL"
+          ]
+        },
+        {
+          "question": "Comment suivre l’exécution de l’agent ?",
+          "response": "Rendre chaque appel observable.",
+          "detail": "Qwen3 8B tourne localement avec Ollama et sélectionne les outils disponibles. L’agent récupère leurs résultats et diffuse les événements par SSE. Les exécutions, appels d’outils et conversations sont enregistrés pour permettre la vérification des réponses.",
+          "nodes": [
+            "Qwen3 · Ollama",
+            "Appels MCP",
+            "Trace SSE · Audit"
+          ]
+        },
+        {
+          "question": "Comment garder le contrôle des actions ?",
+          "response": "Séparer proposition, décision et exécution.",
+          "detail": "Les rôles viewer, analyst et admin déterminent les accès. Une action proposée attend une décision explicite de l’administrateur avant son exécution simulée ; les décisions et résultats sont conservés. Aucun paiement ni message externe n’est envoyé.",
+          "nodes": [
+            "Proposition",
+            "Validation humaine",
+            "Exécution simulée"
+          ]
+        }
+      ],
+      "flow": [
+        {
+          "label": "Interroger",
+          "description": "L’utilisateur formule une question financière dans l’interface Next.js."
+        },
+        {
+          "label": "Découvrir",
+          "description": "L’agent FastAPI découvre les outils MCP et transmet leurs schémas au modèle local."
+        },
+        {
+          "label": "Analyser",
+          "description": "Les outils interrogent PostgreSQL ; le modèle synthétise les résultats, à vérifier contre les données sources."
+        },
+        {
+          "label": "Contrôler",
+          "description": "La réponse et ses traces sont conservées ; une action proposée peut être soumise à validation humaine."
+        }
+      ],
+      "outcome": "Un prototype intégrant un tableau de bord financier, un agent conversationnel local, un explorateur MCP, un centre de validation et un journal d’audit. Les tests d’intégration ont vérifié la découverte MCP, l’accès aux données, la continuité des conversations, les permissions et le cycle d’approbation.",
+      "lesson": "Connecter une IA à des données ne suffit pas. Il faut aussi pouvoir expliquer ce qu’elle a consulté, vérifier ce qu’elle affirme et contrôler ce qu’elle est autorisée à faire.",
+      "screenshots": [
+        "Intelligence — interface de l’agent et état d’exécution",
+        "MCP Explorer — 10 outils, 4 ressources et 4 prompts",
+        "Approval Center — décisions humaines et actions simulées",
+        "Agent Audit — historique et traçabilité des exécutions"
+      ]
+    },
     nashra: {
       title: "Nashra",
       kind: "SaaS · Automatisation",

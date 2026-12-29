@@ -13,6 +13,7 @@ const sections: ReadonlyArray<RouteId> = [
   "projects",
   "expertise",
   "about",
+  "partners",
   "contact",
 ];
 
@@ -223,7 +224,7 @@ export function SiteNav({
         </Link>
 
         {/* Desktop navigation */}
-        <ul className="hidden items-center justify-end gap-8 lg:flex">
+        <ul className="hidden items-center justify-end gap-5 lg:flex xl:gap-8">
           {sections.map((section) => (
             <li key={section}>
               <Link

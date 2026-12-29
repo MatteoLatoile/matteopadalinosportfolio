@@ -70,8 +70,8 @@ export function ProjectGallery({
     </section>
     <section ref={gallery} className={s.gallery} aria-label={t.ariaLabel}>
       <div className={s.track} ref={track}>
-        {studies.map(project=><Link key={project.slug} href={href("projects",project.slug)} data-gallery-card className={s.card} style={projectTheme(project)}>
-          <div className={s.cardImage}><Image src={project.image} alt={project.imageAlt} fill loading="eager" sizes="(min-width: 900px) 72vw, 100vw" className={s.image}/></div>
+        {studies.map(project=><Link key={project.slug} href={href("projects",project.slug)} data-gallery-card data-project={project.slug} className={s.card} style={projectTheme(project)}>
+          <div className={s.cardImage}><Image src={project.image} alt={project.imageAlt} fill unoptimized={project.slug==="nexus"} loading="eager" sizes="(min-width: 900px) 72vw, 100vw" className={s.image}/></div>
           <div className={s.cardText}><div><p className={s.meta} {...latin(project.kind)}>{project.kind}</p><h2 {...latin(project.title)}>{project.title}<span>.</span></h2><p className={s.cardDescription}>{project.summary}</p></div><span className={s.cardOpen} aria-label={t.cardOpen}>{glyphs.open}</span></div>
         </Link>)}
       </div>

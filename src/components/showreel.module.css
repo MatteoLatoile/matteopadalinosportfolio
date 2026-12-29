@@ -1,0 +1,331 @@
+@font-face {
+  font-family: "Showreel Antonio";
+  src: url("/fonts/analog/antonio-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Showreel Plex";
+  src: url("/fonts/analog/ibm-plex-mono-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+.section {
+  position: relative;
+  isolation: isolate;
+  scroll-margin-top: 76px;
+  overflow: clip;
+  background: #efeee8;
+  color: #13241b;
+  border-block-start: 1px solid #aebdb2;
+  padding: clamp(45px, 6.6vw, 96px) clamp(21px, 5vw, 96px) clamp(56px, 7.6vw, 110px);
+}
+.section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("/textures/analog-emulsion-v5.png") repeat;
+  background-size: 512px 512px;
+  opacity: .13;
+  z-index: -1;
+  pointer-events: none;
+}
+.inner { max-width: 1260px; margin-inline: auto; }
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  padding-block-end: clamp(18px, 2.1vw, 30px);
+  border-block-end: 1px solid #97a99b;
+  margin-block-end: clamp(18px, 2.1vw, 30px);
+}
+.title {
+  font: 700 clamp(49px, 7.1vw, 106px)/1.05 "Showreel Antonio", var(--font-display), sans-serif;
+  letter-spacing: -.045em;
+  text-transform: uppercase;
+  margin: 0;
+  text-wrap: initial;
+}
+.title span { color: #246d53; }
+.meta {
+  margin: 0 0 4px;
+  color: #4a6252;
+  font: 400 12px/1.5 "Showreel Plex", "IBM Plex Sans Arabic", monospace;
+  text-transform: uppercase;
+  text-align: end;
+  letter-spacing: .025em;
+}
+.meta span { display: block; direction: ltr; font-size: 13px; color: #173d2a; }
+.player {
+  overflow: hidden;
+  border: 1px solid #47584c;
+  background: #12251b;
+  box-shadow: 0 20px 50px #1f3a2223;
+}
+.frame {
+  position: relative;
+  background: #131714;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+.video, .cover, .poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.poster { object-fit: cover; }
+.video { object-fit: contain; cursor: pointer; }
+.video::cue {
+  color: #f7f7ef;
+  background-color: rgba(17, 33, 24, .92);
+  font-family: var(--font-display), "IBM Plex Sans Arabic", Arial, sans-serif;
+  font-size: clamp(14px, 2.05vw, 27px);
+  font-weight: 600;
+  line-height: 1.5;
+  text-shadow: none;
+}
+.cover { display: grid; place-items: center; isolation: isolate; }
+.cover::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(180deg, transparent 10%, #10161212 42%, #10161262 100%);
+  pointer-events: none;
+}
+.play {
+  position: relative;
+  grid-area: 1/1;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 13px;
+  color: #f6f6ee;
+  padding: 6px 16px 6px 6px;
+  padding-inline: 6px 16px;
+  justify-self: start;
+  align-self: end;
+  margin: clamp(10px, 2.5vw, 36px);
+  border: 1px solid #d9e7d494;
+  background: #14211ae0;
+  border-radius: 100px;
+  cursor: pointer;
+  font: 400 12px/1.4 "Showreel Plex", "IBM Plex Sans Arabic", monospace;
+  text-transform: uppercase;
+}
+.play > span:last-child { padding-inline-end: 4px; }
+.playIcon {
+  display: grid;
+  place-items: center;
+  width: clamp(42px, 4.5vw, 64px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #f1f2e9ed;
+  border: 1px solid #ffffffb0;
+  color: #13241b;
+  box-shadow: 0 4px 22px #0004;
+  transition: background .25s, transform .25s;
+}
+.playIcon span {
+  width: 0;
+  height: 0;
+  border-top: 9px solid transparent;
+  border-bottom: 9px solid transparent;
+  border-left: 15px solid currentColor;
+  margin-left: 4px;
+}
+.play:hover .playIcon { background: #b6ddbd; transform: scale(1.06); }
+.play:focus-visible, .video:focus-visible { outline: 2px solid #b6ddbd; outline-offset: 3px; }
+.error {
+  z-index: 3;
+  position: absolute;
+  inset-inline: 8px;
+  bottom: 8px;
+  padding: 8px 10px;
+  background: #111c15;
+  color: #f3f5ec;
+  font-size: 12px;
+  text-align: center;
+}
+.error a { text-decoration: underline; }
+:global(html[lang="ar"]) .title { font-size: clamp(32px, 5.6vw, 82px); line-height: 1.4; }
+@media (max-width: 620px) {
+  .header { align-items: start; flex-direction: column; gap: 10px; }
+  .meta { text-align: start; display: flex; gap: 12px; align-items: baseline; }
+  .section { scroll-margin-top: 82px; }
+  .play { gap: 8px; padding-block: 4px; padding-inline: 4px 11px; font-size: 10px; }
+  .playIcon span { border-top-width: 7px; border-bottom-width: 7px; border-left-width: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .playIcon { transition: none; }
+  .play:hover .playIcon { transform: none; }
+}
+
+.controls {
+  padding: 0 clamp(12px, 1.7vw, 24px) 8px;
+  background: #14271d;
+  color: #eef0e7;
+  border-top: 1px solid #557463;
+  font: 400 12px/1.35 "Showreel Plex", "IBM Plex Sans Arabic", monospace;
+}
+.timeline, .volume {
+  --progress: 0%;
+  display: block;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+  margin: 0;
+  height: 28px;
+  min-width: 0;
+}
+.timeline { width: 100%; }
+.volume { width: clamp(44px, 6vw, 86px); }
+.timeline::-webkit-slider-runnable-track, .volume::-webkit-slider-runnable-track {
+  height: 3px;
+  background: linear-gradient(to right, #9bd3ad var(--progress), #476454 var(--progress));
+}
+.timeline::-moz-range-track, .volume::-moz-range-track {
+  height: 3px;
+  background: linear-gradient(to right, #9bd3ad var(--progress), #476454 var(--progress));
+}
+.timeline::-webkit-slider-thumb, .volume::-webkit-slider-thumb {
+  appearance: none;
+  width: 11px;
+  height: 11px;
+  border: 1px solid #d9efda;
+  border-radius: 50%;
+  background: #c5e6c8;
+  margin-top: -4px;
+}
+.timeline::-moz-range-thumb, .volume::-moz-range-thumb {
+  width: 10px;
+  height: 10px;
+  border: 1px solid #d9efda;
+  border-radius: 50%;
+  background: #c5e6c8;
+}
+.timeline:disabled { cursor: default; opacity: .52; }
+.timeline:disabled::-webkit-slider-thumb { opacity: 0; }
+.timeline:disabled::-moz-range-thumb { opacity: 0; }
+.controlRow, .transport, .settings, .sound { display: flex; align-items: center; }
+.controlRow { min-height: 43px; gap: 14px; justify-content: space-between; }
+.transport { gap: clamp(8px, 1.2vw, 16px); }
+.settings { gap: clamp(5px, 1vw, 14px); }
+.sound { gap: 3px; }
+.control, .transportPlay {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  color: #edf1e9;
+  background: transparent;
+  border: 1px solid transparent;
+  cursor: pointer;
+  border-radius: 3px;
+}
+.control svg, .transportPlay svg, .captionControl svg { width: 21px; height: 21px; }
+.transportPlay {
+  width: 42px;
+  background: #d9e9d6;
+  border-color: #d9e9d6;
+  color: #14271d;
+  border-radius: 50%;
+}
+.control:hover { background: #284735; border-color: #52745e; }
+.transportPlay:hover { background: #a8d2ae; border-color: #a8d2ae; }
+.time { display: flex; align-items: center; gap: 7px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.time span:last-child, .timeDivider { color: #a8b9ad; }
+.captionControl {
+  display: flex;
+  position: relative;
+  align-items: center;
+  gap: 8px;
+  height: 38px;
+  padding-inline: 10px 7px;
+  border: 1px solid #60796a;
+  color: #bdcbbf;
+  background: #1b3124;
+  border-radius: 3px;
+}
+.captionActive { color: #c8eccd; border-color: #84a990; }
+.captionControl select {
+  appearance: none;
+  position: relative;
+  z-index: 1;
+  color: inherit;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+  min-width: 78px;
+  padding: 9px 21px 9px 0;
+  margin-inline-end: -21px;
+}
+.captionControl option { color: #f3f5ec; background-color: #14271d; }
+.captionControl svg:last-child { width: 16px; height: 16px; pointer-events: none; }
+.control:focus-visible, .transportPlay:focus-visible, .timeline:focus-visible, .volume:focus-visible, .captionControl:focus-within {
+  outline: 2px solid #b6ddbd;
+  outline-offset: 3px;
+}
+.player:fullscreen {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  background: #0b100d;
+  border: 0;
+}
+.player:fullscreen .frame { flex: 1; min-height: 0; aspect-ratio: auto; }
+.player:fullscreen .controls { flex: 0 0 auto; padding-inline: clamp(12px, 4vw, 64px); }
+@media (max-width: 500px) {
+  .controls { padding-inline: 8px; padding-block-end: 6px; }
+  .controlRow { gap: 5px; }
+  .transport, .settings { gap: 4px; }
+  .transportPlay, .control { width: 35px; height: 35px; }
+  .time { gap: 3px; font-size: 10px; }
+  .volume { display: none; }
+  .captionControl { gap: 3px; padding-inline: 5px; height: 35px; }
+  .captionControl select { min-width: 54px; max-width: 83px; font-size: 11px; }
+  .captionControl svg { width: 18px; height: 18px; }
+  .captionControl svg:last-child { width: 12px; height: 12px; }
+}
+@media (max-width: 350px) {
+  .controlRow { flex-wrap: wrap; justify-content: space-between; }
+  .settings { margin-inline-start: auto; }
+}
+
+.subtitleOverlay {
+  position: absolute;
+  z-index: 1;
+  inset-inline: 3%;
+  inset-block-end: clamp(12px, 2.4vw, 36px);
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+.subtitleOverlay span {
+  display: block;
+  max-width: 100%;
+  white-space: pre-line;
+  text-align: center;
+  overflow-wrap: anywhere;
+  font: 600 clamp(13px, 1.75vw, 24px)/1.35 var(--font-display), "IBM Plex Sans Arabic", Arial, sans-serif;
+  color: #f6f5ed;
+  background: rgba(18, 37, 27, .92);
+  border: 1px solid rgba(213, 232, 210, .24);
+  border-radius: 3px;
+  padding: clamp(5px, .65vw, 10px) clamp(9px, 1.1vw, 18px);
+  box-shadow: 0 4px 18px #0003;
+}
+.subtitleOverlay span[lang="ar"] {
+  font-family: "IBM Plex Sans Arabic", sans-serif;
+  line-height: 1.55;
+}
+@media (max-width: 500px) {
+  .subtitleOverlay { inset-block-end: 9px; }
+  .subtitleOverlay span { font-size: 12px; padding: 4px 8px; }
+}

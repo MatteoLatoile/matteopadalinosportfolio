@@ -1,4 +1,5 @@
 import { Hero } from "@/components/hero";
+import { Showreel } from "@/components/showreel";
 import { HomeStudio } from "@/components/home-studio";
 import { Manifesto } from "@/components/manifesto";
 import { MotionProvider } from "@/components/motion-provider";
@@ -16,6 +17,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       <SiteNav />
       <main id="contenu" className="relative z-10">
         <Hero locale={locale} t={t.hero} glyphs={glyphs} />
+        <Showreel locale={locale} />
         <Manifesto t={t.manifesto} />
         <HomeStudio locale={locale} t={t.studio} glyphs={glyphs} />
       </main>

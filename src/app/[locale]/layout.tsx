@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Suspense } from "react";
 import { display } from "../fonts";
 import { RouteLoader } from "@/components/route-loader";
+import { ReferralCapture } from "@/components/referral-capture";
 import { I18nProvider } from "@/i18n/context";
 import { directionOf, localeMeta, locales, type Locale } from "@/i18n/config";
 import { getDictionary, resolveLocale, shellOf } from "@/i18n/dictionary";
@@ -89,6 +90,7 @@ export default async function LocaleLayout({
           </a>
           <Suspense fallback={null}>
             <RouteLoader />
+            <ReferralCapture />
           </Suspense>
           {children}
           <div aria-hidden="true" className="grain-field" />

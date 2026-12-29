@@ -139,3 +139,20 @@ html[lang="ar"] .largeCopy{line-height:1.5}
    et paragraphe se partagent la rangée exactement comme en français. */
 html[lang="ar"] .galleryTitleLine h1{font-size:clamp(62px,11.3vw,200px)}
 @media(max-width:740px){html[lang="ar"] .galleryTitleLine h1{font-size:clamp(46px,13.2vw,92px)}}
+
+/* NEXUS: preserve the native framing of the actual application screenshots. */
+.card[data-project="nexus"] .image{object-fit:contain}
+.story[data-project="nexus"] .heroMedia{aspect-ratio:auto;display:block}
+.story[data-project="nexus"] .mediaInner{position:relative;aspect-ratio:16/9}
+.story[data-project="nexus"] .heroMedia figcaption{display:block}
+.story[data-project="nexus"] .heroImage{object-fit:contain}
+.story[data-project="nexus"] .node{border-inline-start:3px solid var(--case-accent)}
+.mediaHeading{font:700 clamp(42px,6vw,94px)/1.1 var(--display);letter-spacing:-.045em;text-transform:uppercase}
+.mediaHeading span{color:var(--case-accent)}
+.captureGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,48px)}
+.captureGrid figure{min-width:0;margin:0}
+.captureLink{display:block;border:1px solid color-mix(in srgb,var(--case-accent) 32%,transparent);background:var(--case-bg)}
+.captureLink img{width:100%;height:auto;display:block}
+.captureLink:hover{border-color:var(--case-accent)}
+.captureGrid figcaption{color:var(--case-ink);line-height:1.6}
+@media(max-width:900px){.captureGrid{grid-template-columns:1fr}}

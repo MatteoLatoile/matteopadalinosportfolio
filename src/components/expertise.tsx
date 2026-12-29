@@ -20,6 +20,7 @@ const domainCases = [
   { slug: "siraj-orient", project: "Siraj Orient", image: "/cases/siraj-orient-cover-4k.jpg", color: "#dce7f9" },
   { slug: "nashra", project: "Nashra", image: "/cases/nashra-cover-4k.jpg", color: "#c7e4ce" },
   { slug: "nashra", project: "Nashra", image: "/cases/nashra-cover-4k.jpg", color: "#c7e4ce" },
+  { slug: "nexus", project: "NEXUS", image: "/cases/nexus/dashboard.webp", color: "#d9dcd0" },
   { slug: "geo-cinema", project: "GEO CINEMA", image: "/cases/kodachrome-cover-4k.jpg", color: "#ded6c7" },
 ] as const;
 

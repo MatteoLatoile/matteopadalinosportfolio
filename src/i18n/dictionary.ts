@@ -40,6 +40,7 @@ export function shellOf(dictionary: Dictionary): ShellDictionary {
     expertise: dictionary.loader.expertise,
     about: dictionary.loader.about,
     contact: dictionary.loader.contact,
+    partners: dictionary.loader.partners,
   };
   for (const [slug, study] of Object.entries(dictionary.cases)) loaderTitles[slug] = study.title;
 

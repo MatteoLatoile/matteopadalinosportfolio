@@ -39,7 +39,7 @@ export function ProjectStory({
         const context=gsap.context(()=>{
           gsap.fromTo("[data-case-title]",{yPercent:100,opacity:.25},{yPercent:0,opacity:1,duration:1.2,ease:"expo.out"});
           gsap.fromTo("[data-case-visual]",{clipPath:"inset(12% 12% 12% 12%)",scale:.96},{clipPath:"inset(0% 0% 0% 0%)",scale:1,duration:1.4,ease:"power3.out"});
-          gsap.to("[data-case-parallax]",{scale:1.035,ease:"none",scrollTrigger:{trigger:"[data-case-visual]",start:"top bottom",end:"bottom top",scrub:.7}});
+          if(project.slug !== "nexus") gsap.to("[data-case-parallax]",{scale:1.035,ease:"none",scrollTrigger:{trigger:"[data-case-visual]",start:"top bottom",end:"bottom top",scrub:.7}});
           gsap.utils.toArray<HTMLElement>("[data-decision]").forEach((step,index)=>{
             ScrollTrigger.create({trigger:step,start:"top 54%",end:"bottom 54%",onEnter:()=>setActive(index),onEnterBack:()=>setActive(index)});
             gsap.fromTo(step,{y:36,opacity:.45},{y:0,opacity:1,duration:.85,ease:"power3.out",scrollTrigger:{trigger:step,start:"top 85%",once:true}});
@@ -57,7 +57,7 @@ export function ProjectStory({
       <div className={s.caseTitleMask}><h1 data-case-title {...latin(project.title)}>{project.title}<span>.</span></h1></div>
       <div className={s.caseTitleSub}><h2>{project.headline}</h2><p>{project.summary}</p></div>
       <figure data-case-visual className={s.heroMedia}>
-        <div data-case-parallax className={s.mediaInner}><Image src={project.image} alt={project.imageAlt} fill priority sizes="100vw" className={s.heroImage}/></div>
+        <div data-case-parallax className={s.mediaInner}><Image src={project.image} alt={project.imageAlt} fill priority unoptimized={project.slug==="nexus"} sizes="100vw" className={s.heroImage}/></div>
         <figcaption>{project.imageAlt}</figcaption>
       </figure>
     </header>
@@ -90,6 +90,17 @@ export function ProjectStory({
     {(project.video || project.secondary) && <section id="rendus" className={s.workMedia} aria-label={t.mediaLabel}>
       {project.video&&<figure><video controls playsInline preload="none" poster={project.videoPoster||project.image} src={project.video} aria-label={project.videoTitle||project.title}/><figcaption>{project.videoTitle||fill(t.renderCaption,{title:project.title})}</figcaption></figure>}
       {project.secondary&&project.secondary!==project.videoPoster&&<figure><div className={s.secondaryImage}><Image src={project.secondary} alt={project.secondaryAlt||""} fill sizes="(min-width:900px) 70vw,100vw"/></div><figcaption>{project.secondaryAlt}</figcaption></figure>}
+    </section>}
+    {!!project.gallery?.length && <section className={s.workMedia} aria-label={t.mediaLabel}>
+      <h2 className={s.mediaHeading}>{t.mediaLabel}<span>.</span></h2>
+      <div className={s.captureGrid}>
+        {project.gallery.map((capture) => <figure key={capture.src}>
+          <a href={capture.src} target="_blank" rel="noreferrer" className={s.captureLink}>
+            <Image src={capture.src} alt={capture.alt} width={2048} height={1152} unoptimized sizes="(min-width: 1000px) 45vw, 90vw"/>
+          </a>
+          <figcaption>{capture.alt}</figcaption>
+        </figure>)}
+      </div>
     </section>}
     <section className={s.outcome}>
       <p className={s.meta}>{t.outcomeMeta}</p>

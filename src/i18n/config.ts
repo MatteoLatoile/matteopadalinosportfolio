@@ -63,7 +63,7 @@ export const axis = (locale: Locale): 1 | -1 => (isRtl(locale) ? -1 : 1);
    l'URL publique vers la route interne : aucune page n'est dupliquée.
 ------------------------------------------------------------------------- */
 
-export type RouteId = "home" | "projects" | "expertise" | "about" | "contact";
+export type RouteId = "home" | "projects" | "expertise" | "about" | "contact" | "partners";
 
 type RouteDefinition = {
   readonly internal: string;
@@ -84,6 +84,7 @@ export const routes: Readonly<Record<RouteId, RouteDefinition>> = {
     internal: "about",
     segments: { fr: "a-propos", en: "about", ar: "about" },
   },
+  partners: { internal: "partners", segments: { fr: "partenaires", en: "partners", ar: "partners" } },
   contact: {
     internal: "contact",
     segments: { fr: "contact", en: "contact", ar: "contact" },
@@ -118,6 +119,7 @@ export function resolveSegment(segment: string, rest: ReadonlyArray<string>): Re
       routes[route].internal === segment;
     if (!known) continue;
     if (route === "projects" && rest.length === 1) return { route, slug: rest[0] };
+    if (route === "partners" && rest.length === 1 && rest[0] === "portal") return { route, slug: rest[0] };
     return rest.length === 0 ? { route } : null;
   }
   return null;

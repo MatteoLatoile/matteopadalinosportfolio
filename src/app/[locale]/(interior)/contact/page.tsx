@@ -19,5 +19,5 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function Page({ params }: Props) {
   const locale = await resolveLocale(params);
   const t = await getDictionary(locale);
-  return <Contact siteName={t.meta.siteName} t={t.contact} glyphs={glyphsFor(locale)} />;
+  return <Contact t={t.contact} glyphs={glyphsFor(locale)} />;
 }

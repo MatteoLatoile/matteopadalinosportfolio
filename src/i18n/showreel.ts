@@ -1,0 +1,66 @@
+import type { Locale } from "./config";
+
+export const showreelText = {
+  fr: {
+    title: "En mouvement",
+    subtitle: "Film de présentation",
+    watch: "Voir le film",
+    play: "Lire le film",
+    videoLabel: "Film de présentation de Mattéo Padalino",
+    retry: "Réessayer",
+    error: "La vidéo n’a pas pu être chargée.",
+    open: "Ouvrir la vidéo",
+    captions: "Sous-titres",
+    captionsOff: "Désactivés",
+    pause: "Mettre en pause",
+    seek: "Position de lecture",
+    mute: "Couper le son",
+    unmute: "Rétablir le son",
+    volume: "Volume",
+    fullscreen: "Plein écran",
+    exitFullscreen: "Quitter le plein écran",
+  },
+  en: {
+    title: "In motion",
+    subtitle: "Presentation film",
+    watch: "Watch the film",
+    play: "Play film",
+    videoLabel: "Mattéo Padalino presentation film",
+    retry: "Try again",
+    error: "The video could not be loaded.",
+    open: "Open video",
+    captions: "Subtitles",
+    captionsOff: "Off",
+    pause: "Pause",
+    seek: "Playback position",
+    mute: "Mute",
+    unmute: "Unmute",
+    volume: "Volume",
+    fullscreen: "Full screen",
+    exitFullscreen: "Exit full screen",
+  },
+  ar: {
+    title: "في حركة",
+    subtitle: "الفيلم التعريفي",
+    watch: "شاهد الفيلم",
+    play: "شغّل الفيلم",
+    videoLabel: "الفيلم التعريفي لماتيو بادالينو",
+    retry: "أعد المحاولة",
+    error: "تعذّر تحميل الفيديو.",
+    open: "افتح الفيديو",
+    captions: "الترجمة",
+    captionsOff: "إيقاف",
+    pause: "إيقاف مؤقت",
+    seek: "موضع التشغيل",
+    mute: "كتم الصوت",
+    unmute: "إلغاء كتم الصوت",
+    volume: "مستوى الصوت",
+    fullscreen: "ملء الشاشة",
+    exitFullscreen: "الخروج من ملء الشاشة",
+  },
+} satisfies Record<Locale, Record<string, string>>;
+
+export const showreelDuration = "00:37";
+export const showreelSource = "/media/mp-showreel.mp4";
+export const showreelMobileSource = "/media/mp-showreel-mobile.mp4";
+export const showreelPoster = "/media/mp-showreel-poster.webp";

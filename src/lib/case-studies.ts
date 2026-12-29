@@ -9,7 +9,7 @@ import type { Dictionary } from "@/i18n/types";
  * d'une langue à l'autre.
  */
 
-export const caseSlugs = ["nashra", "siraj-orient", "ukhtakaful", "mathwa", "geo-cinema"] as const;
+export const caseSlugs = ["nexus", "nashra", "siraj-orient", "ukhtakaful", "mathwa", "geo-cinema"] as const;
 
 export type CaseSlug = (typeof caseSlugs)[number];
 
@@ -23,9 +23,17 @@ export type CaseVisual = {
   readonly videoPoster?: string;
   readonly secondary?: string;
   readonly url?: string;
+  readonly gallery?: ReadonlyArray<{ src: string; alt: string }>;
 };
 
 export const caseVisuals: Readonly<Record<CaseSlug, CaseVisual>> = {
+  nexus: {
+    slug: "nexus",
+    accent: "#db9466",
+    ink: "#eceee6",
+    background: "#151914",
+    image: "/cases/nexus/dashboard.webp",
+  },
   nashra: {
     slug: "nashra",
     accent: "#a8e7bc",
@@ -78,14 +86,31 @@ export type Decision = Dictionary["cases"][CaseSlug]["decisions"][number];
 export type CaseStudy = CaseVisual & Dictionary["cases"][CaseSlug];
 
 /** Les études de cas dans l'ordre de la galerie, pour une langue donnée. */
+const nexusScreens = ["intelligence", "mcp-explorer", "approvals", "agent-audit"] as const;
+
+function assembleCase(dictionary: Dictionary, slug: CaseSlug): CaseStudy {
+  const visual = caseVisuals[slug];
+  if (slug === "nexus") {
+    return {
+      ...visual,
+      ...dictionary.cases.nexus,
+      gallery: nexusScreens.map((name, index) => ({
+        src: `/cases/nexus/${name}.webp`,
+        alt: dictionary.cases.nexus.screenshots[index],
+      })),
+    };
+  }
+  return { ...visual, ...dictionary.cases[slug] };
+}
+
 export function caseStudies(dictionary: Dictionary): ReadonlyArray<CaseStudy> {
-  return caseSlugs.map((slug) => ({ ...caseVisuals[slug], ...dictionary.cases[slug] }));
+  return caseSlugs.map((slug) => assembleCase(dictionary, slug));
 }
 
 export function caseStudy(dictionary: Dictionary, slug: string): CaseStudy | null {
   if (!(caseSlugs as ReadonlyArray<string>).includes(slug)) return null;
   const key = slug as CaseSlug;
-  return { ...caseVisuals[key], ...dictionary.cases[key] };
+  return assembleCase(dictionary, key);
 }
 
 /** Index d'une étude de cas, pour calculer « projet suivant ». */
